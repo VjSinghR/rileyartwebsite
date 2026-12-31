@@ -1,0 +1,20 @@
+{
+  "name": "riley-phillips-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run db:local && npm run r2:local && wrangler dev",
+    "db:local": "wrangler d1 migrations apply riley-portfolio --local && wrangler d1 execute riley-portfolio --local --file=./seed/seed.sql",
+    "r2:local": "node ./scripts/seed-r2.mjs --local",
+    "db:remote": "wrangler d1 migrations apply riley-portfolio --remote && wrangler d1 execute riley-portfolio --remote --file=./seed/seed.sql",
+    "r2:remote": "node ./scripts/seed-r2.mjs --remote",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251231.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.54.0"
+  }
+}
